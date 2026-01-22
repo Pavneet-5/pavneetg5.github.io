@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Demo Single Page Website</title>
+ 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+ 
+        header {
+            background: #222;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+ 
+        main {
+            padding: 30px;
+            background: #ffffff;
+            min-height: 400px;
+        }
+ 
+        form {
+            max-width: 400px;
+            margin-top: 20px;
+        }
+ 
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+ 
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+ 
+        button {
+            margin-top: 20px;
+            background: #0073e6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+ 
+        button:hover {
+            background: #005bb5;
+        }
+ 
+        footer {
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+ 
+        footer a {
+            color: #00c8ff;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+ 
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+<script src="https://assets.adobedtm.com/e72b4113c11a/12bf04df74be/launch-8b8694e1da2b-development.min.js" async></script>
+
+</head>
+ 
+<body>
+ 
+<!-- ================= DIGITAL DATA LAYER ================= -->
+<script>
+    window.digitalData = {
+        page: {
+            pageInfo: {
+                pageName: "Demo:Home",
+                siteSection: "Demo Site",
+                pageType: "homepage"
+            }
+        },
+        user: {
+            loginStatus: "logged out"
+        },
+        events: {}
+    };
+</script>
+<!-- ===================================================== -->
+ 
+<header>
+    <h1>Demo Single Page Website</h1>
+</header>
+ 
+<main>
+    <h2>Contact Us Form</h2>
+    <p>Please fill the form below:</p>
+ 
+    <form id="contactForm">
+        <label>
+            Name:
+            <input type="text" id="name" required>
+        </label>
+ 
+        <label>
+            Email:
+            <input type="email" id="email" required>
+        </label>
+ 
+        <label>
+            Reason for Contact:
+            <select id="reason">
+                <option value="support">Support</option>
+                <option value="sales">Sales</option>
+                <option value="feedback">Feedback</option>
+            </select>
+        </label>
+ 
+        <button type="submit">Submit</button>
+    </form>
+</main>
+ 
+<footer>
+    <a href="#" class="footer-link" data-link-name="Privacy Policy">Privacy Policy</a>
+    <a href="#" class="footer-link" data-link-name="Terms & Conditions">Terms & Conditions</a>
+    <a href="#" class="footer-link" data-link-name="Contact Us">Contact Us</a>
+</footer>
+ 
+<script>
+    /* ================= PAGE LOAD EVENT ================= */
+    window.digitalData.events.pageLoad = {
+        eventName: "pageLoad",
+        timestamp: new Date().toISOString()
+    };
+    console.log("Page Load digitalData:", digitalData);
+ 
+    /* ================= FORM SUBMIT ================= */
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+ 
+        digitalData.events.formSubmit = {
+            eventName: "formSubmit",
+            formName: "Contact Us",
+            formFields: {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                reason: document.getElementById("reason").value
+            }
+        };
+ 
+        console.log("Form Submit digitalData:", digitalData);
+        alert("Form submitted successfully!");
+    });
+ 
+    /* ================= FOOTER LINK CLICKS ================= */
+    document.querySelectorAll(".footer-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+            digitalData.events.linkClick = {
+                eventName: "footerLinkClick",
+                linkName: this.getAttribute("data-link-name"),
+                linkLocation: "footer"
+            };
+ 
+            console.log("Footer Link Click digitalData:", digitalData);
+        });
+    });
+</script>
+ 
+</body>
+</html>
